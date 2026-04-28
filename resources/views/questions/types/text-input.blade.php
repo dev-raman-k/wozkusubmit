@@ -1,0 +1,9 @@
+<div class="form-group">
+    <label for="answer_{{ $question->id }}" class="form-label">Enter your answer:</label>
+    <input type="text" class="form-control form-control-lg" 
+           name="answers[{{ $question->id }}]" 
+           id="answer_{{ $question->id }}"
+           value="{{ old('answers.' . $question->id, optional($attempt->getAnswersForQuestion($question->id))->answer_value) }}"
+           placeholder="Enter your text answer">
+    <small class="text-muted">Enter your text response</small>
+</div>

@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+if (file_exists($autoload = __DIR__.'/vendor/autoload.php')) {
+    require $autoload;
+} else {
+    fwrite(STDERR, "Composer dependencies not installed. Run: composer install".PHP_EOL);
+    exit(1);
+}
+
+$app = require_once __DIR__.'/bootstrap/app.php';
+$kernel = $app->make(\Illuminate\Contracts\Console\Kernel::class);
+exit($kernel->handle(new \Symfony\Component\Console\Input\ArgvInput, new \Symfony\Component\Console\Output\ConsoleOutput));
